@@ -1,0 +1,10 @@
+{
+  "name": "youtube-player",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite serve src"
+  },
+  "devDependencies": {
+    "vite": "^2.5.4"
+  }
+}
