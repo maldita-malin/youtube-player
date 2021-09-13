@@ -1,3 +1,6 @@
+/**
+ * Define template.
+ */
 const template = document.createElement('template')
 template.innerHTML = `
    <style>
@@ -89,6 +92,4 @@ template.innerHTML = `
   </div>
   
  `
-
-
- export {template}
+export { template }

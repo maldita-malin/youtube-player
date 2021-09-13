@@ -9,7 +9,7 @@ The Assignment is to complete the `LnuTube` website with it's key feature of bei
 ### Functional requirements:
 
 - [ ] The video should not be shown on inital page load.
-- [ ] The video should start when the user presses the 'Apply settings' button.
+- [ ] The video should load when the user presses the 'Apply settings' button.
 - [ ] The video should be started with the settings the user has selected.
 
 

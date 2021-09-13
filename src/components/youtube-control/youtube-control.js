@@ -1,67 +1,89 @@
 import { template } from './youtube-control-template'
 
 /**
- * The bart-board web component module.
+ * The youtube-control web component module.
  *
- * @author Johan Leitet <johan.leitet@lnu.se>
- * @author Mats Loock <mats.loock@lnu.se>
+ * @author Nikas Emevi <niklas.emevi@lnu.se>
  * @author // TODO: YOUR NAME <YOUR EMAIL>
- * @version 2.0.0
+ * @version 1.0.0
  */
 
 /**
- * Define template.
+ * Define custom element.
+ *
+ * @fires document#settingsChanged
  */
- 
- 
- /**
-  * Define custom element.
-  */
- customElements.define('youtube-control',
-   class extends HTMLElement {
-     /**
-      * Creates an instance of the current type.
-      */
-     constructor () {
-       super()
- 
-       // Attach a shadow DOM tree to this element and
-       // append the template to the shadow root.
-       this.attachShadow({ mode: 'open' })
-         .appendChild(template.content.cloneNode(true))
+customElements.define('youtube-control',
+/**
+ * Creating the HTMLElement for youtube-control
+ */
+  class extends HTMLElement {
+    /**
+     * Creates an instance of the current type.
+     */
+    constructor () {
+      super()
 
-     }
+      // Attach a shadow DOM tree to this element and
+      // append the template to the shadow root.
+      this.attachShadow({ mode: 'open' })
+        .appendChild(template.content.cloneNode(true))
+    }
 
-         
+    /**
+     * Called after the element is inserted into the DOM.
+     */
     connectedCallback () {
-      const applyButton = this.shadowRoot.getElementById("applyButton")
-      applyButton.addEventListener("click",this.applyControlSettings)
+      // add the eventlistener to the apply button
+      const applyButton = this.shadowRoot.getElementById('applyButton')
+      applyButton.addEventListener('click', this.applyControlSettings)
     }
 
+    /**
+     * Called after the element has been removed from the DOM.
+     */
     disconnectedCallback () {
-      const applyButton = this.shadowRoot.getElementById("applyButton")
-      applyButton.removeEventListener("click",this.applyControlSettings)
+      // remove the eventlistener from the apply button
+      const applyButton = this.shadowRoot.getElementById('applyButton')
+      applyButton.removeEventListener('click', this.applyControlSettings)
     }
 
+    /**
+     * Gets the value from a specific input element based on id.
+     *
+     * @param {string} elementId The id of the element to get the value from.
+     * @returns {any} The value of the specific element.
+     */
     getElementValue (elementId) {
       const element = this.shadowRoot.getElementById(elementId)
-      return element.type == "checkbox" ?
-        element.checked : element.value
+      return element.type === 'checkbox' ? element.checked : element.value
     }
 
-    applyControlSettings() {
-      document.dispatchEvent(new CustomEvent("settingsChanged", {
-        detail:{
-          youtubeId: getValue("youtubeId"),
-          autoplay: getValue("autoplay"),
-          showControls: getValue("showControls"),
-          loopVideo: getValue("loopVideo"),
-          related: getValue("related"),
-          seconds: getValue("seconds")
-        }
-      }))
+    /**
+     * ApplyControlSettings event.
+     *
+     * @event document#settingsChanged
+     * @type {object}
+     * @property {boolean} youtubeId - Youtube video id.
+     * @property {boolean} autoplay - If the video should autoplay or not.
+     * @property {boolean} showControls - If the video controls should be visible.
+     * @property {boolean} loopVideo - If the video should be looped ot not.
+     * @property {boolean} related - If the video should show related videos after the video is done.
+     * @property {number} seconds - Begin playing the video at the given number of seconds from the start of the video.
+     */
+    applyControlSettings () {
+      document.dispatchEvent(
+        new CustomEvent('settingsChanged', {
+          detail: {
+            youtubeId: this.getElementValue('youtubeId'),
+            autoplay: this.getElementValue('autoplay'),
+            showControls: this.getElementValue('showControls'),
+            loopVideo: this.getElementValue('loopVideo'),
+            related: this.getElementValue('related'),
+            seconds: this.getElementValue('seconds')
+          }
+        })
+      )
     }
-     
-   }
- )
- 
+  }
+)

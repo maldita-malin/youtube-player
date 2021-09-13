@@ -1,19 +1,18 @@
 import '../youtube-control'
 
 /**
- * The bart-board web component module.
+ * The youtube-scene web component module.
  *
- * @author Johan Leitet <johan.leitet@lnu.se>
- * @author Mats Loock <mats.loock@lnu.se>
+ * @author Nikas Emevi <niklas.emevi@lnu.se>
  * @author // TODO: YOUR NAME <YOUR EMAIL>
- * @version 2.0.0
+ * @version 1.0.0
  */
 
 /**
  * Define template.
  */
- const template = document.createElement('template')
- template.innerHTML = `
+const template = document.createElement('template')
+template.innerHTML = `
    <style>
      :host {
         width: 100vw;
@@ -27,8 +26,6 @@ import '../youtube-control'
         position: relative;
      }
      main{
-        width: 720px;
-        height: 405px;
         margin-top: -10%;
         background: white;
         background-color: #eee;
@@ -45,24 +42,25 @@ import '../youtube-control'
   </main>
   
  `
- 
- /**
-  * Define custom element.
-  */
- customElements.define('youtube-scene',
-   class extends HTMLElement {
-     /**
-      * Creates an instance of the current type.
-      */
-     constructor () {
-       super()
- 
-       // Attach a shadow DOM tree to this element and
-       // append the template to the shadow root.
-       this.attachShadow({ mode: 'open' })
-         .appendChild(template.content.cloneNode(true))
 
-     }
-   }
- )
- 
+/**
+ * Define custom element.
+ */
+customElements.define('youtube-scene',
+/**
+ * Creating the HTMLElement for youtube-scene
+ */
+  class extends HTMLElement {
+    /**
+     * Creates an instance of the current type.
+     */
+    constructor () {
+      super()
+
+      // Attach a shadow DOM tree to this element and
+      // append the template to the shadow root.
+      this.attachShadow({ mode: 'open' })
+        .appendChild(template.content.cloneNode(true))
+    }
+  }
+)
