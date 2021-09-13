@@ -39,8 +39,8 @@ customElements.define('youtube-player',
 
       // Set the width and height of the videoContainer.
       const videoContainer = this.shadowRoot.querySelector('.videoContainer')
-      videoContainer.style.height = this.getAttribute('width')
-      videoContainer.style.width = this.getAttribute('height')
+      videoContainer.style.width = this.getAttribute('width')
+      videoContainer.style.height = this.getAttribute('height')
     }
 
     /**
