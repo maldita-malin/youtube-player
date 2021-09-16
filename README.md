@@ -17,10 +17,11 @@ The Assignment is to complete the `LnuTube` website with it's key feature of bei
 
 - [ ] You should create a reusable Web Component with all files required for the YouTube Player to work in the folder 'src/components/youtube-player/'
 - [ ] The component should be well documented in the provided README.md (Already provided as an example)
+- [ ] Understand how the parameters from the youtube-control should be used to create a embedded youtube video using the documentation.
 
 
 ## Documentation needed
 
-To implement the YoutTube player you need to read and understand the YouTube embed dokumentation.
+To implement the YoutTube player you need to read and understand the YouTube embedded documentation.
 
 https://developers.google.com/youtube/player_parameters

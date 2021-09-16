@@ -1,5 +1,5 @@
 # &lt;youtube-player&gt;
-A web component used to embed a YouTube video and controlling it thrue parameters.
+A web component used to embed a YouTube video and controlling it thrue event parameters.
 
 ## Behavior
 
