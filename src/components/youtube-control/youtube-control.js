@@ -36,7 +36,7 @@ customElements.define('youtube-control',
     connectedCallback () {
       // add the eventlistener to the apply button
       const applyButton = this.shadowRoot.getElementById('applyButton')
-      applyButton.addEventListener('click', this.applyControlSettings)
+      applyButton.addEventListener('click', this.applyControlSettings.bind(this))
     }
 
     /**
