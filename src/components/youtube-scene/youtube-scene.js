@@ -1,4 +1,5 @@
 import '../youtube-control'
+import '../youtube-player'
 
 /**
  * The youtube-scene web component module.
@@ -37,8 +38,8 @@ template.innerHTML = `
  
    
   <main>
-    <slot></slot>
-    <youtube-control />
+    <youtube-player width="720px" height="405px"></youtube-player>
+    <youtube-control></youtube-control>
   </main>
   
  `
@@ -61,6 +62,37 @@ customElements.define('youtube-scene',
       // append the template to the shadow root.
       this.attachShadow({ mode: 'open' })
         .appendChild(template.content.cloneNode(true))
+    }
+
+    /**
+     * Called after the element is inserted into the DOM.
+     */
+    connectedCallback () {
+      const control = this.shadowRoot.querySelector('youtube-control')
+      control.addEventListener('settingsChanged', this._settingsChanged.bind(this))
+    }
+
+    /**
+     * Called after the element has been removed from the DOM.
+     */
+    disconnectedCallback () {
+      // remove the eventlistener from the apply button
+      const control = this.shadowRoot.querySelector('youtube-control')
+      control.removeEventListener('settingsChanged', this._settingsChanged)
+    }
+
+    /**
+     * Triggered when the settings from the youtube-control element is changed.
+     * Sets all the object properties from the event as attributes on the youtube-control.
+     *
+     * @param {object} event The id of the element to get the value from.
+     */
+    _settingsChanged (event) {
+      const player = this.shadowRoot.querySelector('youtube-player')
+      // Sets all the properties from the event as attributes.
+      Object.keys(event.detail).forEach(key => {
+        player.setAttribute(key, event.detail[key])
+      })
     }
   }
 )

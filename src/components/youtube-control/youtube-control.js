@@ -72,7 +72,7 @@ customElements.define('youtube-control',
      * @property {number} seconds - Begin playing the video at the given number of seconds from the start of the video.
      */
     applyControlSettings () {
-      document.dispatchEvent(
+      this.dispatchEvent(
         new CustomEvent('settingsChanged', {
           detail: {
             youtubeId: this.getElementValue('youtubeId'),
