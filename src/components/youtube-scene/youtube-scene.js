@@ -62,6 +62,8 @@ customElements.define('youtube-scene',
       // append the template to the shadow root.
       this.attachShadow({ mode: 'open' })
         .appendChild(template.content.cloneNode(true))
+
+      this._settingsChangedEvent = this._settingsChanged.bind(this)
     }
 
     /**
@@ -69,7 +71,7 @@ customElements.define('youtube-scene',
      */
     connectedCallback () {
       const control = this.shadowRoot.querySelector('youtube-control')
-      control.addEventListener('settingsChanged', this._settingsChanged.bind(this))
+      control.addEventListener('settingsChanged', this._settingsChangedEvent)
     }
 
     /**
@@ -78,7 +80,7 @@ customElements.define('youtube-scene',
     disconnectedCallback () {
       // remove the eventlistener from the apply button
       const control = this.shadowRoot.querySelector('youtube-control')
-      control.removeEventListener('settingsChanged', this._settingsChanged)
+      control.removeEventListener('settingsChanged', this._settingsChangedEvent)
     }
 
     /**

@@ -28,6 +28,8 @@ customElements.define('youtube-control',
       // append the template to the shadow root.
       this.attachShadow({ mode: 'open' })
         .appendChild(template.content.cloneNode(true))
+
+      this.applyControlSettingsEvent = this.applyControlSettings.bind(this)
     }
 
     /**
@@ -36,7 +38,7 @@ customElements.define('youtube-control',
     connectedCallback () {
       // add the eventlistener to the apply button
       const applyButton = this.shadowRoot.getElementById('applyButton')
-      applyButton.addEventListener('click', this.applyControlSettings.bind(this))
+      applyButton.addEventListener('click', this.applyControlSettingsEvent)
     }
 
     /**
@@ -45,7 +47,7 @@ customElements.define('youtube-control',
     disconnectedCallback () {
       // remove the eventlistener from the apply button
       const applyButton = this.shadowRoot.getElementById('applyButton')
-      applyButton.removeEventListener('click', this.applyControlSettings)
+      applyButton.removeEventListener('click', this.applyControlSettingsEvent)
     }
 
     /**
